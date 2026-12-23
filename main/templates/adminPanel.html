@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Мои заявки{% endblock title %}
+{% block content %}
+    <div class="header">
+        <a href="{% url "logout" %}" class="url">Выйти</a>
+    </div>
+    <div class="container">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ФИО</th>
+                    <th>Помещение</th>
+                    <th>Дата и время</th>
+                    <th>Оплата</th>
+                    <th>Текущий статус</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in apps %}
+                    <tr>
+                        <td>{{app.user.full_name}}</td>
+                        <td>{{app.room}}</td>
+                        <td>{{app.datetime}}</td>
+                        <td>{{app.payment}}</td>
+                        <td>{{app.status}}</td>
+                        <td>
+                            <form method='POST'>
+                                {% csrf_token %}
+                                <input type="hidden" name='application_id' value='{{app.id}}'>
+                                <select name="status">
+                                    <option value="Новая" {% if app.status == 'Новая' %}selected{% endif %}>Новая</option>
+                                    <option value="Мероприятие назначено" {% if app.status == 'Мероприятие назначено' %}selected{% endif %}>Мероприятие назначено</option>
+                                    <option value="Мероприятие завершено" {% if app.status == 'Мероприятие завершено' %}selected{% endif %}>Мероприятие завершено</option>
+                                </select>
+                                <button type='submit'>Сохранить</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock content %}

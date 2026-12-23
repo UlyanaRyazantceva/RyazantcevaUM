@@ -31,7 +31,7 @@ class LoginForm(forms.Form):
 
 class AppForm(forms.ModelForm):
     room = forms.ChoiceField(label='', choices=Application.Room.choices, widget=forms.Select)
-    datetime = forms.DateTimeField(label='', widget=forms.DateTimeInput(attrs={'type': 'datetime-local', 'format': '%Y-%m-%dT%h:%M'}, format_input='%Y-%m-%dT%h:%M'))
+    datetime = forms.DateTimeField(label='', widget=forms.DateTimeInput(attrs={'type': 'datetime-local'}, format='%Y-%m-%dT%h:%M',), input_formats=['%Y-%m-%dT%H:%M'])
     payment = forms.ChoiceField(label='', choices=Application.Payment.choices, widget=forms.Select)
     class Meta:
         model = Application

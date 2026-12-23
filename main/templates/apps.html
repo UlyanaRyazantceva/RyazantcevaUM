@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Мои заявки{% endblock title %}
+{% block content %}
+    <div class="header">
+        <a href="{% url "createApps" %}" class="url">Оформление заявки</a>
+        <a href="{% url "logout" %}" class="url">Выйти</a>
+    </div>
+    <div class="container">
+        {% for app in apps %}
+            <div class="app-card">
+                <h2>Ваша заявка №{{app.id}}</h2>
+                <p><strong>Помещение: </strong>{{app.room}}</p>
+                <p><strong>Дата и время: </strong>{{app.datetime|date:'d.m.Y H:i'}}</p>
+                <p><strong>Способ оплаты: </strong>{{app.payment}}</p>
+                <p><strong>Статус: </strong>{{app.status}}</p>
+                {% if app.status == 'Мероприятие завершено' %}
+                    <form method='POST'>
+                        {% csrf_token %}
+                        <div class="input-group">
+                            <label>Отзыв</label>
+                            <textarea rows='3' placeholder='Поделитесь мнением...'></textarea>
+                            <button class="btn" type='submit'>Отправить</button>
+                        </div>
+                    </form>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% endblock content %}

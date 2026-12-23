@@ -11,7 +11,7 @@ def register(request):
         return redirect('login')
     return render(request, 'register.html', {'form': form})
 
-def logout(request):
+def login(request):
     form = LoginForm(request.POST or None)
     if form.is_valid():
         user = User.objects.filter(login=form.cleaned_data['login'], password=form.cleaned_data['password']).first()
@@ -22,7 +22,7 @@ def logout(request):
         messages.error(request, 'Неверный логин или пароль')
     return render(request, 'login.html', {'form': form})
 
-def appa(request):
+def apps(request):
     user_id = request.session.get('user_id')
     if not user_id:
         return redirect('login')
@@ -39,7 +39,7 @@ def createApps(request):
         app.user_id = user_id
         app.save()
         return redirect('apps')
-    return render(request, 'createAppsr.html', {'form': form})
+    return render(request, 'createApps.html', {'form': form})
 
 def adminPanel(request):
     if request.session.get('role') != 'admin':
