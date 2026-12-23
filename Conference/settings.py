@@ -75,7 +75,7 @@ WSGI_APPLICATION = "Conference.wsgi.application"
 
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqpostgresql",
+        "ENGINE": "django.db.backends.postgresql",
         "NAME": "ryazanycevaum",
         "USER": "postgres",
         "PASSWORD": "admin",
